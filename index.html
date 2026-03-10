@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sidhu Official</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+font-family:Arial;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* Neon animated border */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+right:0;
+bottom:0;
+padding:3px;
+background:linear-gradient(90deg,#00ffff,#ff00ff,#00ffff,#ff00ff);
+background-size:400%;
+animation:neon 6s linear infinite;
+z-index:-1;
+}
+
+@keyframes neon{
+0%{background-position:0%}
+100%{background-position:400%}
+}
+
+h1{
+font-size:50px;
+color:#00ffff;
+text-shadow:0 0 20px #00ffff;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:#00ffff;
+color:black;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 20px #00ffff;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #00ffff;
+}
+
+.section{
+display:none;
+margin-top:40px;
+}
+
+.card{
+background:#111;
+padding:25px;
+border-radius:15px;
+width:400px;
+margin:auto;
+box-shadow:0 0 20px #00ffff;
+}
+
+</style>
+
+<script>
+
+function startExplore(){
+document.getElementById("menu").style.display="block";
+}
+
+function showSection(id){
+
+document.getElementById("education").style.display="none";
+document.getElementById("gaming").style.display="none";
+document.getElementById("tech").style.display="none";
+
+document.getElementById(id).style.display="block";
+
+}
+
+function downloadPDF(){
+
+var link=document.createElement("a");
+link.href="notes.pdf";
+link.download="notes.pdf";
+link.click();
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>Sidhu Official</h1>
+<p>Education | Gaming | Technology</p>
+
+<br>
+
+<button onclick="startExplore()">Start Exploring</button>
+
+<div id="menu" style="display:none">
+
+<button onclick="showSection('education')">Education</button>
+<button onclick="showSection('gaming')">Gaming</button>
+<button onclick="showSection('tech')">Tech</button>
+
+</div>
+
+
+<div id="education" class="section">
+
+<div class="card">
+
+<h2>Education</h2>
+
+<p>Download my study materials</p>
+
+<button onclick="downloadPDF()">Download PDF</button>
+
+<p>Put your file named <b>notes.pdf</b> in this folder</p>
+
+</div>
+
+</div>
+
+
+<div id="gaming" class="section">
+
+<div class="card">
+
+<h2>Gaming</h2>
+
+<p>Gaming guides and GTA V tips will appear here.</p>
+
+</div>
+
+</div>
+
+
+<div id="tech" class="section">
+
+<div class="card">
+
+<h2>Technology</h2>
+
+<p>Tech tutorials and useful tools will appear here.</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
